@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>均值与中位数 · 生物统计与 R</title>
+<meta name="description" content="读懂鸢尾花数据，查阅生物统计学与 R 极简手册。">
+<link rel="icon" href="review.webp"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="study.css"><script defer src="study.js"></script>
+</head><body id="top">
+<a class="skip" href="#try">跳到正文</a>
+<header id="header_wrap"><a class="brand" href="index.html" id="project_title">生物统计与 R</a>
+<nav id="navbar" aria-label="主导航"><a href="#chapters" id="more">目录</a><a href="https://github.com/fei0810/LearnBasicStatisticsinR" id="forkme_banner">GitHub ↗</a></nav></header>
+<main id="main_content_wrap">
+<section class="hero" id="main_content"><p class="kicker" id="project_tagline">生物统计学与 R 极简手册</p><img alt="" src="review.webp" width="360" height="291">
+<h1 id="r-和统计学参考资料">一组数据的<mark>平均值</mark>，<br>能代表中间水平吗？</h1>
+<p class="lead">把 150 朵鸢尾花的花萼按长度排好队。取中间两朵的平均长度，再和所有花萼的平均长度比一比，结果会一样吗？</p>
+<div class="links"><a class="primary" href="#try">对照两种算法 ↓</a><a href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html">打开完整手册 ↗</a></div></section>
+<section class="block split" id="try">
+<div class="intro"><h2>读一遍 R 的输出</h2><p>均值用所有观测值求平均。这里有 150 个数，中位数取排序后第 75 和第 76 个数的平均值。</p>
+<p class="tiny">摘自手册中的 <a href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_5">summary(iris)</a> 输出，单位为厘米，保留三位小数。</p></div>
+<div><div class="tabs" id="switch" role="group" aria-label="选择变量" hidden><button aria-pressed="true" id="length">花萼长度</button><button aria-pressed="false" id="width">花萼宽度</button></div>
+<p id="stat-plain" class="fine">下方列出花萼长度。作为对照，宽度的均值为 3.057 厘米，中位数为 3.000 厘米。</p>
+<div aria-live="polite" aria-atomic="true"><div class="spread"><p>均值 · Mean<b id="average">5.843</b></p><p>中位数 · Median<b id="median">5.800</b></p></div>
+<p id="explain">花萼长度的均值比中位数高 0.043 厘米。</p></div>
+<div class="code"><code id="snippet">summary(iris$Sepal.Length)</code><button id="copy" hidden>复制代码</button></div><p id="feedback" role="status"></p><p class="fine">这行代码只查看选中的一列。两种统计量接近，也不能据此判断整个分布的形状。</p></div></section>
+<section class="block split" id="chapters"><div class="intro">
+<h2 id="生物统计学与-r-极简手册">手册的八节课</h2><p>这是我担任生物统计课助教时整理的入门材料。为了方便理解，部分说法做了简化，严格定义请查阅教材。</p></div>
+<div class="chapterlist"><a id="chapter1" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_2"><span class="counter">01</span>描述性统计量</a><a id="chapter2" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_7"><span class="counter">02</span>概率相关内容</a><a id="chapter3" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_12"><span class="counter">03</span>估计</a><a id="chapter4" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_13"><span class="counter">04</span>相关性分析</a><a id="chapter5" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_18"><span class="counter">05</span>单双样本均值分析</a><a id="chapter6" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_26"><span class="counter">06</span>多样本均值分析</a><a id="chapter7" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_29"><span class="counter">07</span>比例分析</a><a id="chapter8" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_33"><span class="counter">08</span>常用高阶分析方法</a></div></section>
+</main>
+<footer id="footer_wrap"><a href="https://kaopubear.top">思考问题的熊</a><div class="footlinks"><a href="https://github.com/fei0810">作者主页</a><a href="https://pages.github.com">GitHub Pages</a><a class="back" href="#top">回到开头 ↑</a></div></footer>
+</body></html>
