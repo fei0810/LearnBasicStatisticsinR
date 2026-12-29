@@ -4,15 +4,32 @@
 <title>均值与中位数 · 生物统计与 R</title>
 <meta name="description" content="读懂鸢尾花数据，查阅生物统计学与 R 极简手册。">
 <link rel="icon" href="review.webp"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="study.css"><script defer src="study.js"></script>
+<style id="opening-layout">
+.opening{color:var(--kb-ink,var(--ink));min-width:0}
+.opening>*{min-width:0}
+.opening .emblem{display:block;height:auto;max-width:100%;width:108px;object-fit:contain;margin:0}
+body .opening h1{font:600 clamp(31px,3vw,44px)/1.35 "Lantinghei SC","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.025em;color:inherit;text-wrap:balance;margin:0;padding:0}
+.opening h1 em{font-style:normal;color:var(--kb-link,var(--blue))}
+body .opening :is(.kb-lead,.lead){color:var(--kb-muted,var(--muted));font:400 17px/1.8 "PingFang SC",system-ui,sans-serif;max-width:40em;letter-spacing:0;margin:12px 0 0;text-wrap:pretty}
+body .opening :is(.links,.kb-actions){display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:10px 0 0}
+body .opening :is(.links,.kb-actions)>*{font-size:15px;min-height:44px}
+body .opening :is(.links .primary,.kb-actions .kb-go){background:none;color:var(--kb-link,var(--blue));border-radius:0;font-weight:550;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#7398c7;padding:0}
+.opening :is(.primary,.kb-go):hover{text-decoration-thickness:2px}
+@media(max-width:720px){body .opening h1{font-size:clamp(25px,7.1vw,32px);line-height:1.42}body .opening :is(.kb-lead,.lead){font-size:16px;line-height:1.75;margin-top:9px}body .opening :is(.links,.kb-actions){margin-top:5px;gap:0 16px}body .opening :is(.links,.kb-actions)>*{font-size:14px}}
+
+.statistics{display:grid;grid-template-columns:34% minmax(0,1fr);gap:48px;padding:55px 0 46px}.statistics .kicker{margin-bottom:11px}
+.statistics .emblem{width:144px;margin-top:20px}#try{display:flex;flex-direction:column-reverse;gap:19px;justify-content:flex-end;padding:0 0 0 35px;border:none;border-left:1px solid var(--rule)}
+#try h2{font-size:18px}#try .intro p{margin-top:4px}#try .intro{border-top:1px solid var(--rule);padding-top:17px}
+.spread{gap:13px}.spread p{flex:1}.spread b{font-size:clamp(33px,4vw,58px);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.36}
+#explain{border-left:3px solid var(--orange);padding-left:14px;font-size:17px;margin:15px 0 23px}
+@media(max-width:840px){.statistics{display:block;padding:25px 0}.statistics .opening{display:grid;grid-template-columns:1fr 90px;column-gap:10px}.statistics .emblem{width:90px;grid-area:1/2/3;align-self:center;margin:0}.statistics :is(.links,.lead){grid-column:1/-1}#try{border-left:0;border-top:1px solid var(--rule);margin-top:11px;padding:9px 0 0}.spread b{font-size:clamp(29px,9vw,42px)}.spread p{font-size:14px}.tabs{margin-bottom:15px}}
+</style>
 </head><body id="top">
 <a class="skip" href="#try">跳到正文</a>
 <header id="header_wrap"><a class="brand" href="index.html" id="project_title">生物统计与 R</a>
 <nav id="navbar" aria-label="主导航"><a href="#chapters" id="more">目录</a><a href="https://github.com/fei0810/LearnBasicStatisticsinR" id="forkme_banner">GitHub ↗</a></nav></header>
 <main id="main_content_wrap">
-<section class="hero" id="main_content"><p class="kicker" id="project_tagline">生物统计学与 R 极简手册</p><img alt="" src="review.webp" width="360" height="291">
-<h1 id="r-和统计学参考资料">一组数据的<mark>平均值</mark>，<br>能代表中间水平吗？</h1>
-<p class="lead">把 150 朵鸢尾花的花萼按长度排好队。取中间两朵的平均长度，再和所有花萼的平均长度比一比，结果会一样吗？</p>
-<div class="links"><a class="primary" href="#try">对照两种算法 ↓</a><a href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html">打开完整手册 ↗</a></div></section>
+<div class="statistics"><section class="opening" id="main_content"><p class="kicker" id="project_tagline">生物统计学与 R 极简手册</p><h1 id="r-和统计学参考资料">平均值能代表<br>中间水平吗？</h1><p class="lead">用 150 朵鸢尾花的花萼做一次比较。选长度或宽度，看看均值和中位数相差多少。</p><div class="links"><a class="primary" href="#try">对照两种算法</a><a href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html">打开完整手册 ↗</a></div><img class="emblem" alt="" src="review.webp" width="360" height="291"></section>
 <section class="block split" id="try">
 <div class="intro"><h2>读一遍 R 的输出</h2><p>均值用所有观测值求平均。这里有 150 个数，中位数取排序后第 75 和第 76 个数的平均值。</p>
 <p class="tiny">摘自手册中的 <a href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_5">summary(iris)</a> 输出，单位为厘米，保留三位小数。</p></div>
@@ -21,7 +38,7 @@
 <div aria-live="polite" aria-atomic="true"><div class="spread"><p>均值 · Mean<b id="average">5.843</b></p><p>中位数 · Median<b id="median">5.800</b></p></div>
 <p id="explain">花萼长度的均值比中位数高 0.043 厘米。</p></div>
 <div class="code"><code id="snippet">summary(iris$Sepal.Length)</code><button id="copy" hidden>复制代码</button></div><p id="feedback" role="status"></p><p class="fine">这行代码只查看选中的一列。两种统计量接近，也不能据此判断整个分布的形状。</p></div></section>
-<section class="block split" id="chapters"><div class="intro">
+</div><section class="block split" id="chapters"><div class="intro">
 <h2 id="生物统计学与-r-极简手册">手册的八节课</h2><p>这是我担任生物统计课助教时整理的入门材料。为了方便理解，部分说法做了简化，严格定义请查阅教材。</p></div>
 <div class="chapterlist"><a id="chapter1" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_2"><span class="counter">01</span>描述性统计量</a><a id="chapter2" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_7"><span class="counter">02</span>概率相关内容</a><a id="chapter3" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_12"><span class="counter">03</span>估计</a><a id="chapter4" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_13"><span class="counter">04</span>相关性分析</a><a id="chapter5" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_18"><span class="counter">05</span>单双样本均值分析</a><a id="chapter6" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_26"><span class="counter">06</span>多样本均值分析</a><a id="chapter7" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_29"><span class="counter">07</span>比例分析</a><a id="chapter8" href="https://kaopubear.top/LearnBasicStatisticsinR/basic_statistics_in_r.html#toc_33"><span class="counter">08</span>常用高阶分析方法</a></div></section>
 </main>
